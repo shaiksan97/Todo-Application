@@ -1,0 +1,38 @@
+
+
+app.get('/todos/', async (request, response) => {
+  const {status} = request.query
+  const query = `SELECT * FROM todo where status="${status}"`
+  const result = await connection.all(query)
+  response.send(result)
+})
+
+app.get('/todos/', async (request, response) => {
+  const {status = '', priority} = request.query
+
+  const query = `
+    SELECT *
+    FROM todo
+    WHERE priority='${priority}'
+    or priority LIKE'%${status}%';
+  `
+
+  console.log(query)
+
+  const result = await connection.all(query)
+
+  response.send(result)
+})
+
+app.get('/todos/', async (request, response) => {
+  const {priority, status} = request.query
+  const query = `SELECT * FROM todo where status="${status}",AND priority="${priority}"`
+  const result = await connection.all(query)
+  response.send(result)
+})
+app.get('/todos/', async (request, response) => {
+  const {search_q} = request.query
+  const query = `SELECT * FROM todo where todo LIKE "%${search_q}%"`
+  const result = await connection.all(query)
+  response.send(result)
+})
